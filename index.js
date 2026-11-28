@@ -1,3 +1,4 @@
+
 let items = [
   "Сделать проектную работу",
   "Полить цветы",
@@ -12,8 +13,14 @@ const formElement = document.querySelector(".to-do__form");
 const inputElement = document.querySelector(".to-do__input");
 
 function loadTasks() {
-  const tasks = JSON.parse(localStorage.getItem("tasks"));
-  return (tasks.length > 0) ? tasks : items;
+  const savedTasks = localStorage.getItem("tasks");
+
+  if (savedTasks === null) {
+    return items;
+  }
+
+  const tasks = JSON.parse(savedTasks);
+  return (Array.isArray(tasks) && tasks.length > 0) ? tasks : items;
 }
 
 function createItem(item) {
@@ -23,6 +30,8 @@ function createItem(item) {
   const deleteButton = clone.querySelector(".to-do__item-button_type_delete");
   const duplicateButton = clone.querySelector(".to-do__item-button_type_duplicate");
   const editButton = clone.querySelector(".to-do__item-button_type_edit");
+
+  textElement.textContent = item;
 
   deleteButton.addEventListener("click", () => {
     clone.remove();
@@ -49,7 +58,6 @@ function createItem(item) {
     saveTasks(items);
   });
 
-  textElement.textContent = item;
   return clone;
 }
 
